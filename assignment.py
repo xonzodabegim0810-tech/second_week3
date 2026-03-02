@@ -12,15 +12,18 @@ class OfficeSupply:
     
     def __add__(self, other):
         if isinstance(other, OfficeSupply):
-            return OfficeSupply(self.item_name, self.price_per_box, self.box_count + other.box_count)
-        elif isinstance(other, (int, float)):
+            if self.item_name == other.item_name:
+                return OfficeSupply(self.item_name, self.price_per_box, self.box_count + other.box_count) 
+            return NotImplemented
+        elif isinstance(other, int):
             return OfficeSupply(self.item_name, self.price_per_box, self.box_count + other)
         return NotImplemented
+        
 
     
     def __eq__(self, other):
         if isinstance(other, OfficeSupply):
-            return self.price_per_box == other.price_per_box
+            return self.item_name == other.item_name and self.price_per_box == other.price_per_box
         return NotImplemented
     
     def __bool__(self):
